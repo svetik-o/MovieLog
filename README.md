@@ -52,5 +52,13 @@ https://github.com/svetik-o/MovieLog.git
 
 ## Запуск автотестов
 ```bash
-pytest -v
+pytest -
+
 ```
+
+## Запуск в Docker-контейнере
+```bash
+docker build -t movielog .
+docker run --rm -p 5000:5000 --env-file .env movielog
+```
+git add Dockerfile .dockerignore README.md
