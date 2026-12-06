@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}{# Наследуем общий каркас и меню из base.html #}
+
+{% block title %}Добавить фильм — MovieLog{% endblock %}{# Меняем заголовок вкладки браузера #}
+
+{% block content %}{# Начинаем основное содержимое страницы #}
+    <h1>Добавить фильм или сериал</h1>
+
+
+    {% if errors %}{# Если в словаре errors есть хотя бы одна ошибка — показываем общий список сверху #}
+        <p><strong>Не удалось сохранить. Исправьте ошибки:</strong></p>
+        <ul>
+            {# Перебираем все тексты ошибок из словаря errors #}
+            {% for error_text in errors.values() %}
+                <li>{{ error_text }}</li>
+            {% endfor %}
+        </ul>
+        <hr>
+    {% endif %}
+
+
+    <form action="/movies/create" method="POST" >{# Сама форма: method="POST" отправляет данные в функцию movie_create в Python #}
+
+
+        <p>
+            <label>Название *:<br>{# ПОЛЕ 1: Название #}
+
+                <input type="text" name="title" value="{{ form_data.get('title', '') }}"> {# value="..." подставляет ранее введённый текст, если форма вернулась с ошибкой #}
+            </label>
+
+            {% if errors.get('title') %}{# Если есть ошибка именно для title — выводим её мелким шрифтом под полем #}
+                <br><small>Ошибка: {{ errors['title'] }}</small>
+            {% endif %}
+        </p>
+
+
+        <p>
+            <label>Тип *:<br>{# ПОЛЕ 2: Выпадающий список (Фильм или Сериал) #}{# Атрибут selected оставляет выбранным тот вариант, который выбрал пользователь #}
+                <select name="type">
+                    <option value="Фильм" {% if form_data.get('type', 'Фильм') == 'Фильм' %}selected{% endif %}>Фильм</option>
+                    <option value="Сериал" {% if form_data.get('type') == 'Сериал' %}selected{% endif %}>Сериал</option>
+                </select>
+            </label>
+        </p>
+
+        <p>
+            <label>Жанр *:<br>      {# ПОЛЕ 3: Жанр #}
+                <input type="text" name="genre" value="{{ form_data.get('genre', '') }}">
+            </label>
+            {% if errors.get('genre') %}
+                <br><small>Ошибка: {{ errors['genre'] }}</small>
+            {% endif %}
+        </p>
+
+        {# ПОЛЕ 4: Год выпуска #}
+        <p>
+            <label>Год выпуска *:<br>
+                <input type="number" name="year" value="{{ form_data.get('year', '') }}">
+            </label>
+            {% if errors.get('year') %}
+                <br><small>Ошибка: {{ errors['year'] }}</small>
+            {% endif %}
+        </p>
+
+        {# ПОЛЕ 5: Рейтинг #}
+        <p>
+            <label>Рейтинг (от 0 до 10) *:<br>
+                <input type="text" name="rating" value="{{ form_data.get('rating', '') }}">
+            </label>
+            {% if errors.get('rating') %}
+                <br><small>Ошибка: {{ errors['rating'] }}</small>
+            {% endif %}
+        </p>
+
+        {# ПОЛЕ 6: Многострочное описание #}
+        <p>
+            <label>Описание:<br>
+                {# У тега textarea старый текст вставляется между открывающим и закрывающим тегами #}
+                <textarea name="description" rows="4" cols="40">{{ form_data.get('description', '') }}</textarea>
+            </label>
+            {% if errors.get('description') %}
+                <br><small>Ошибка: {{ errors['description'] }}</small>
+            {% endif %}
+        </p>
+
+        {# Кнопка отправки формы и ссылка возврата #}
+        <button type="submit">Сохранить в каталог</button>
+        <a href="/movies">Отмена</a>
+    </form>
+{% endblock %}

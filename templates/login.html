@@ -1,0 +1,28 @@
+    <form action="/login" method="POST">
+        {# [СТАРОЕ - УСТАРЕЛО] Раньше выбирали ID из списка:
+        <p>
+            <label>ID пользователя:<br>
+                <select name="user_id">
+                    <option value="1">1 (Владелец первых записей)</option>
+                    <option value="2">2 (Второй пользователь)</option>
+                </select>
+            </label>
+        </p>
+        #}
+
+        {# [НОВОЕ] Поле для ввода логина #}
+        <p>
+            <label>Логин (имя пользователя):<br>
+                <input type="text" name="username" required>
+            </label>
+        </p>
+
+        {# [НОВОЕ] Поле для ввода пароля #}
+        <p>
+            <label>Пароль:<br>
+                <input type="password" name="password" required>
+            </label>
+        </p>
+
+        <button type="submit">Войти</button>
+    </form>

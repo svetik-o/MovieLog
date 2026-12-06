@@ -1,0 +1,69 @@
+<!--# Создайте в папке templates/ новый файл movie_edit.html — он-->
+<!--повторяет форму создания, но отправляет данные на адрес /movies/{{ movie.id }}/edit:-->
+
+{% extends "base.html" %}
+
+{% block title %}Редактировать: {{ movie.title }} — MovieLog{% endblock %}
+
+{% block content %}
+    <h1>Редактировать запись: {{ movie.title }}</h1>
+
+    {% if errors %}
+        <p><strong>Не удалось сохранить изменения. Исправьте ошибки:</strong></p>
+        <ul>
+            {% for error_text in errors.values() %}
+                <li>{{ error_text }}</li>
+            {% endfor %}
+        </ul>
+        <hr>
+    {% endif %}
+
+    <form action="/movies/{{ movie.id }}/edit" method="POST" novalidate>
+        <p>
+            <label>Название *:<br>
+                <input type="text" name="title" value="{{ form_data.get('title', '') }}">
+            </label>
+            {% if errors.get('title') %}<br><small>Ошибка: {{ errors['title'] }}</small>{% endif %}
+        </p>
+
+        <p>
+            <label>Тип *:<br>
+                <select name="type">
+                    <option value="Фильм" {% if form_data.get('type') == 'Фильм' %}selected{% endif %}>Фильм</option>
+                    <option value="Сериал" {% if form_data.get('type') == 'Сериал' %}selected{% endif %}>Сериал</option>
+                </select>
+            </label>
+        </p>
+
+        <p>
+            <label>Жанр *:<br>
+                <input type="text" name="genre" value="{{ form_data.get('genre', '') }}">
+            </label>
+            {% if errors.get('genre') %}<br><small>Ошибка: {{ errors['genre'] }}</small>{% endif %}
+        </p>
+
+        <p>
+            <label>Год выпуска *:<br>
+                <input type="number" name="year" value="{{ form_data.get('year', '') }}">
+            </label>
+            {% if errors.get('year') %}<br><small>Ошибка: {{ errors['year'] }}</small>{% endif %}
+        </p>
+
+        <p>
+            <label>Рейтинг (от 0 до 10) *:<br>
+                <input type="text" name="rating" value="{{ form_data.get('rating', '') }}">
+            </label>
+            {% if errors.get('rating') %}<br><small>Ошибка: {{ errors['rating'] }}</small>{% endif %}
+        </p>
+
+        <p>
+            <label>Описание *:<br>
+                <textarea name="description" rows="4" cols="40">{{ form_data.get('description', '') }}</textarea>
+            </label>
+            {% if errors.get('description') %}<br><small>Ошибка: {{ errors['description'] }}</small>{% endif %}
+        </p>
+
+        <button type="submit">Сохранить изменения</button>
+        <a href="/movies/{{ movie.id }}">Отмена</a>
+    </form>
+{% endblock %}

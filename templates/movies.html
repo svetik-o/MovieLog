@@ -1,0 +1,20 @@
+
+{% extends"base.html" %}
+
+{% block title %}Каталог — MovieLog{% endblock %}
+
+{% block content %}
+ <h1>Каталог фильмов и сериалов</h1>
+    {%for movie in movies%}
+        <div>
+        <h2>{{movie.title}}({{movie.year}})</h2>
+        <p> Тип:{{movie.type}} | Жанр:{{movie.genre}} | Рейтинг:{{movie.rating}}</p>
+        <a href="/movies/{{ movie.id }}">Подробнее</a>
+        </div>
+        <hr>
+    {% else %}
+ <!-- Корректное пустое состояние, если коллекция movies пуста -->
+        <p><strong>В каталоге пока нет ни одного фильма или сериала.</strong></p>
+        <p>Список пуст — добавьте первую запись позже или вернитесь на <a href="/">главную страницу</a>.</p>
+    {% endfor %}
+{% endblock %}

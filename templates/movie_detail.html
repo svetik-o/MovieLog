@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} — MovieLog{% endblock %}
+{% block content %}
+
+<h1>{{ movie.title }} ({{ movie.year }})</h1>
+<p>Тип: {{ movie.type }} | Жанр: {{ movie.genre }} | Рейтинг: {{ movie.rating }}</p>
+<p>{{ movie.description }}
+
+    <p><small>Владелец записи: Пользователь #{{ movie.owner_id }}</small></p>{# === НОВОЕ: показываем, кто владелец записи === #}
+{# === НОВОЕ: кнопки редактирования и удаления показываем ТОЛЬКО владельцу === #}
+    {% if is_owner %}
+        <hr>
+        <p>
+            <a href="/movies/{{ movie.id }}/edit">Редактировать</a>
+        </p>
+        {# Удаление отправляется безопасным POST-запросом через форму #}
+        <form action="/movies/{{ movie.id }}/delete" method="POST">
+            <button type="submit">Удалить фильм</button>
+        </form>
+    {% else %}
+        <p><em>Эта запись создана другим пользователем — редактирование и удаление недоступны.</em></p>
+    {% endif %}
+<p><a href="/movies">Назад в каталог</a></p>
+{% endblock %}

@@ -1,0 +1,12 @@
+
+{% extends "base.html" %}
+
+{% block title %}Главная — MovieLog{% endblock %}
+
+{% block content %}
+
+    <h1>Добро пожаловать в MovieLog!</h1>
+    <p>Ваш личный каталог фильмов и сериалов.</p>
+    <p>Всего записей в каталоге: {{ total }}</p>
+    <p><a href="/movies">Перейти в каталог</a></p>
+{% endblock %}

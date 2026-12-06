@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieLog{% endblock %}</title>
+    <link href="{{ 'https://' + 'cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' }}" rel="stylesheet">
+</head>
+<body>
+<div class="container py-3">
+    <nav>
+        <a href="/">Главная</a> |
+        <a href="/movies">Каталог</a> |
+
+        {# [СТАРОЕ - УСТАРЕЛО] Раньше ссылка на добавление и переключатель пользователей были видны всегда без входа:
+        <a href="/movies/create">Добавить фильм</a> |
+        <span>Вы вошли как: <strong>Пользователь #{{ session.get('user_id', 1) }}</strong></span>
+        (<a href="/switch-user/1">Войти как #1</a> / <a href="/switch-user/2">Войти как #2</a>)
+        #}
+
+        {# [НОВОЕ] Теперь проверяем сессию: если пользователь вошёл (есть user_id), показываем кнопку добавления и "Выйти" #}
+        {% if session.get('user_id') %}
+            <a href="/movies/create">Добавить фильм</a> |
+            <span>Вы вошли как: <strong>{{ session.get('username') }} (#{{ session.get('user_id') }})</strong></span>
+            <form action="/logout" method="POST" style="display:inline;">
+                <button type="submit">Выйти</button>
+
+            </form>
+        {# [НОВОЕ] Если в сессии пусто (пользователь вышел или сессия истекла) — показываем статус Гостя и ссылку на /login #}
+        {% else %}
+            <span>Вы не вошли (Гость)</span> |
+            <a href="/login">Войти</a>
+            <a href="/register">Регистрация</a>
+        {% endif %}
+    </nav>
+    <hr>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <hr>
+    <footer>
+        <p>MovieLog — учебный проект на Flask</p>
+    </footer>
+</div>
+</body>
+</html>
