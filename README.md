@@ -3,7 +3,7 @@
 Веб-приложение на **Flask** с регистрацией пользователей, хранением данных в **SQLite (SQLAlchemy + Flask-Migrate)**, разграничением прав доступа и адаптивным интерфейсом на **Bootstrap 5**.
 
 ## Ссылка на развёрнутое приложение
-* *https://github.com/svetik-o/MovieLog.git**  >`
+https://github.com/svetik-o/MovieLog.git
 
 ## Стек технологий
 * Python 3.11+, Flask (Blueprints)
@@ -15,7 +15,7 @@
 
 1. **Клонируйте репозиторий и перейдите в папку проекта:**
    ```bash
-   git clone <https://github.com/svetik-o/MovieLog.git>
+   git clone https://github.com/svetik-o/MovieLog.git
    cd MovieLog
    ```
 
@@ -48,7 +48,7 @@
    ```bash
    python app.py
    ```
-   Приложение будет доступно по адресу: `http://127.0.0`
+   Приложение будет доступно по адресу: `http://127.0.0.1:5000`
 
 ## Запуск автотестов
 ```bash
